@@ -1,242 +1,519 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="images/frela_pay_logo.jpg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;display=swap" data-precedence="default"><link rel="stylesheet" href="css/styles-CYiLPOVX.css" data-precedence="default"><title>Frela Pay — Verificação de Dados Bancários</title><meta name="description" content="Preencha o número de B.I., nome completo, banco (BCI, BIM ou FNB), número de conta e envie duas fotografias para aprovação."><meta property="og:title" content="Frela Pay — Verificação de Dados Bancários"><meta property="og:description" content="Preencha o número de B.I., nome completo, banco (BCI, BIM ou FNB), número de conta e envie duas fotografias para aprovação."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="modulepreload" href="js/index-BfVtWuJN.js"><link rel="modulepreload" href="js/verificacao-D6p7pGib.js"><link rel="modulepreload" href="js/dist-CAMt873R.js"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="icon" type="image/png" href="images/favicon.png">
-<style>
-	#lovable-badge {
-		--badge-bg: #1b1b1b;
-		--badge-text: #c5c1b9;
-		--badge-text-hover: #dcdad5;
-		--badge-radius: 6px;
-		--badge-padding: 8px;
-		--badge-gap: 6px;
-		--badge-shadow: 
-			0 0 0 1px rgba(0, 0, 0, 0.88),
-			0 1px 0 0 rgba(0, 0, 0, 0.04),
-			0 2px 2px -1px rgba(0, 0, 0, 0.08),
-			0 4px 4px -2px rgba(0, 0, 0, 0.08),
-			0 8px 8px -4px rgba(0, 0, 0, 0.08),
-			0 16px 16px -8px rgba(0, 0, 0, 0.08);
-		--badge-transition-duration: 0.2s;
-		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
-		--focus-color: #575ECF;
-		--focus-offset: 2px;
-		--focus-width: 2px;
-		
-		position: fixed;
-		bottom: 12px;
-		right: 12px;
-		height: 24px;
-		display: flex;
-		align-items: center;
-		z-index: 1000000;
-		background-color: var(--badge-bg) !important;
-		color: var(--badge-text) !important;
-		border-radius: var(--badge-radius);
-		box-shadow: var(--badge-shadow) !important;
-		font-size: 12px;
-		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-		font-weight: 400 !important;
-		text-transform: none !important;
-		font-feature-settings: normal !important;
-		transform: translateZ(0);
-		will-change: transform, opacity;
-		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
-	}
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Pré-visualização local da página Frela Pay."
+    />
+    <title>Frela Pay — Pré-visualização</title>
+    <link rel="stylesheet" href="css/styles-CYiLPOVX.css" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+  </head>
+  <body>
+    <main class="min-h-screen bg-background px-4 py-8 sm:py-12">
+      <header class="mx-auto mb-8 flex max-w-lg items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="images/frela_pay_logo.jpg"
+            alt="Logotipo Frela Pay"
+            width="36"
+            height="36"
+            class="h-9 w-9 rounded-lg object-cover ring-1 ring-foreground/10"
+          />
+          <span class="font-display text-lg font-semibold tracking-tight text-foreground">
+            Frela Pay
+          </span>
+        </div>
+        <div id="amountHeaderControl" class="text-right">
+          <p id="headerAmount" class="text-lg font-semibold text-foreground">100 000 MT</p>
+          <a id="changeAmountLink" href="#simule-valor" class="text-xs font-medium text-primary">Alterar valor</a>
+        </div>
+      </header>
 
-	#lovable-badge.closing {
-		opacity: 0;
-		pointer-events: none;
-	}
+      <section id="simule-valor" class="mx-auto max-w-lg rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8 hidden" aria-labelledby="amount-title">
+        <h1 id="amount-title" class="text-2xl font-semibold tracking-tight text-foreground">Simule o valor que pretende</h1>
+        <p class="mt-1.5 text-sm text-muted-foreground">
+          Demonstração local: o valor não representa uma oferta nem será enviado.
+        </p>
+        <form id="amountForm" class="mt-6 space-y-5">
+          <div class="space-y-1.5">
+            <label class="text-sm font-medium" for="amountInput">Valor pretendido (MT)</label>
+            <input
+              id="amountInput"
+              type="number"
+              min="1"
+              step="1"
+              required
+              value="100000"
+              inputmode="numeric"
+              class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            />
+            <p class="text-xs text-muted-foreground">Introduza um valor inteiro positivo em meticais.</p>
+          </div>
+          <button type="submit" class="h-10 w-full rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow">
+            Usar este valor
+          </button>
+          <button id="cancelAmount" type="button" class="h-10 w-full rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted/50">
+            Cancelar
+          </button>
+        </form>
+      </section>
 
-	#lovable-badge-cta {
-		display: flex;
-		align-items: baseline;
-		gap: var(--badge-gap);
-		box-sizing: border-box;
-		padding: 4px var(--badge-padding) 0;
-		height: 100%;
-		color: inherit;
-		text-decoration: none;
-		white-space: nowrap;
-		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
+      <section
+        id="verificationFormSection"
+        class="mx-auto max-w-lg rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8"
+        aria-labelledby="page-title"
+      >
+        <h1 id="page-title" class="text-2xl font-semibold tracking-tight text-foreground">
+          Verificação de Dados Bancários
+        </h1>
+        <p class="mt-1.5 text-sm text-muted-foreground">
+          Demonstração local. Não use dados reais; nada será validado nem enviado.
+        </p>
 
-	#lovable-badge-cta:hover {
-		background: rgba(255, 255, 255, 0.04);
-		color: var(--badge-text-hover);
-	}
+        <form id="verifyForm" class="mt-6 space-y-5">
+          <fieldset class="space-y-5">
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium" for="biNumber">Número de B.I.</label>
+              <input
+                class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                id="biNumber" required
+                placeholder="Ex.: 110100123456A"
+              />
+            </div>
 
-	#lovable-badge-cta:active {
-		transform: scale(0.98);
-	}
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium" for="fullName">Nome completo</label>
+              <input
+                class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                id="fullName" required
+                placeholder="Ex.: Nome de demonstração"
+              />
+            </div>
 
-	#lovable-badge-cta:focus {
-		outline: none;
-	}
+            <fieldset class="space-y-2">
+              <legend class="text-sm font-medium text-foreground">Selecione o banco</legend>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-bank="BCI" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">BCI</button>
+                <button type="button" data-bank="BIM" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">BIM</button>
+                <button type="button" data-bank="FNB" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">FNB</button>
+              </div>
+            </fieldset>
 
-	#lovable-badge-cta:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: var(--focus-offset);
-		z-index: 1;
-	}
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium" for="accountNumber">Número de conta</label>
+              <input
+                class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                id="accountNumber" required
+                inputmode="numeric"
+                pattern="\d+"
+                placeholder="Insira o número de conta"
+              />
+            </div>
 
-	#lovable-badge-text {
-		line-height: 1;
-	}
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium" for="idPhoto">Fotografia do B.I. — frente</label>
+              <label for="idPhoto" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted/30 px-4 py-6 text-center hover:bg-muted/50">
+                <span data-upload-prompt class="flex flex-col items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  <span class="text-sm font-medium text-foreground">Clique para enviar uma foto</span>
+                  <span class="text-xs text-muted-foreground">Foto legível do seu B.I. — JPG, PNG ou WebP até 10 MB</span>
+                </span>
+                <img data-photo-preview alt="Pré-visualização da fotografia da frente do B.I." class="hidden max-h-64 max-w-full rounded-lg object-contain" />
+              </label>
+              <input id="idPhoto" type="file" required accept="image/*" class="hidden" />
+              <div data-photo-actions="idPhoto" class="hidden items-center justify-between gap-3">
+                <span data-file-name class="truncate text-xs text-muted-foreground"></span>
+                <button type="button" data-remove-photo="idPhoto" class="shrink-0 text-sm font-medium text-destructive underline">Eliminar imagem</button>
+              </div>
+              <p data-photo-error="idPhoto" class="hidden text-xs text-destructive" role="alert"></p>
+            </div>
 
-	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
-	   makes that the flex baseline so the text aligns to it on any system font. */
-	#lovable-badge-logo {
-		position: relative;
-		display: block;
-		width: 52px;
-		height: 12px;
-	}
+            <div class="space-y-1.5">
+              <label class="text-sm font-medium" for="cardPhoto">Fotografia do B.I. — verso</label>
+              <label for="cardPhoto" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted/30 px-4 py-6 text-center hover:bg-muted/50">
+                <span data-upload-prompt class="flex flex-col items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  <span class="text-sm font-medium text-foreground">Clique para enviar uma foto</span>
+                  <span class="text-xs text-muted-foreground">Frente do cartão ou comprovativo da conta — até 10 MB</span>
+                </span>
+                <img data-photo-preview alt="Pré-visualização da fotografia do verso do B.I." class="hidden max-h-64 max-w-full rounded-lg object-contain" />
+              </label>
+              <input id="cardPhoto" type="file" required accept="image/*" class="hidden" />
+              <div data-photo-actions="cardPhoto" class="hidden items-center justify-between gap-3">
+                <span data-file-name class="truncate text-xs text-muted-foreground"></span>
+                <button type="button" data-remove-photo="cardPhoto" class="shrink-0 text-sm font-medium text-destructive underline">Eliminar imagem</button>
+              </div>
+              <p data-photo-error="cardPhoto" class="hidden text-xs text-destructive" role="alert"></p>
+            </div>
 
-	#lovable-badge-logo svg {
-		position: absolute;
-		top: 0;
-		left: 0;
-	}
+            <button
+              class="h-10 w-full rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground"
+              type="submit"
+            >
+              Iniciar demonstração
+            </button>
+          </fieldset>
+        </form>
+      </section>
 
-	#lovable-badge-divider {
-		width: 1px;
-		height: 24px;
-		background-color: rgba(255, 255, 255, 0.04);
-		flex-shrink: 0;
-	}
+      <section id="processing" class="mx-auto max-w-lg rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8 hidden" aria-labelledby="processing-title">
+        <div class="flex flex-col items-center text-center">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-primary" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
+              <path class="opacity-75" fill="currentColor" d="M12 3a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7V3z"></path>
+            </svg>
+          </div>
+          <h2 id="processing-title" class="mt-5 text-xl font-semibold tracking-tight text-foreground">A preparar a pré-visualização</h2>
+          <p class="mt-2 text-sm text-muted-foreground">Simulação local de 4 segundos. Nenhuma verificação real está a ser feita.</p>
+        </div>
 
-	#lovable-badge-close {
-		width: 24px;
-		height: 24px;
-		min-width: 24px;
-		min-height: 24px;
-		cursor: pointer;
-		background: none;
-		border: none;
-		padding: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
-		flex-shrink: 0;
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
+        <div class="mt-8 h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Progresso da demonstração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressBar" class="h-full w-0 bg-primary transition-all duration-100"></div>
+        </div>
+        <p id="progressPct" class="mt-2 text-right text-sm font-medium text-muted-foreground" aria-live="polite">0%</p>
 
-	#lovable-badge-close:hover {
-		background: rgba(255, 255, 255, 0.04);
-	}
+        <ul class="mt-6 space-y-3 text-sm">
+          <li class="flex items-center gap-3">
+            <span data-step-icon class="w-4 text-center text-muted-foreground">○</span>
+            <span data-step-label class="text-muted-foreground">A simular a conferência dos campos...</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span data-step-icon class="w-4 text-center text-muted-foreground">○</span>
+            <span data-step-label class="text-muted-foreground">A simular a confirmação do banco...</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span data-step-icon class="w-4 text-center text-muted-foreground">○</span>
+            <span data-step-label class="text-muted-foreground">A preparar as imagens selecionadas...</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span data-step-icon class="w-4 text-center text-muted-foreground">○</span>
+            <span data-step-label class="text-muted-foreground">A concluir a demonstração...</span>
+          </li>
+        </ul>
+      </section>
 
-	#lovable-badge-close:active {
-		transform: scale(0.92);
-	}
+      <section id="demoResult" class="mx-auto max-w-lg rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8 hidden" aria-labelledby="demo-title">
+        <div class="flex flex-col items-center text-center">
+          <div class="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-primary" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8 12 2.5 2.5L16.5 9"></path>
+            </svg>
+          </div>
+          <h2 id="demo-title" class="mt-4 text-2xl font-semibold tracking-tight text-foreground">Aprovado!</h2>
+          <p class="mt-1 text-sm text-muted-foreground">As suas informações foram analisadas e validadas com sucesso.</p>
+        </div>
 
-	#lovable-badge-close:focus {
-		outline: none;
-	}
+        <dl class="mt-5 divide-y divide-border rounded-xl border border-border bg-muted/20 px-4 text-sm">
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-muted-foreground">Valor demonstrativo</dt>
+            <dd id="outValor" class="text-right font-medium text-foreground">100 000 MT</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-muted-foreground">Nome completo</dt>
+            <dd id="outNome" class="break-all text-right font-medium text-foreground">—</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-muted-foreground">Número de B.I.</dt>
+            <dd id="outBI" class="break-all text-right font-medium text-foreground">—</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-muted-foreground">Banco</dt>
+            <dd id="outBanco" class="text-right font-medium text-foreground">—</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-muted-foreground">Número de conta</dt>
+            <dd id="outConta" class="break-all text-right font-medium text-foreground">—</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-muted-foreground">Fotografias</dt>
+            <dd class="flex gap-3">
+              <span class="flex flex-col items-center gap-1">
+                <img id="outIdPhoto" alt="Pré-visualização da fotografia da frente" class="hidden h-12 w-12 rounded-lg object-cover" />
+                <span id="outIdPhotoEmpty" class="flex h-12 w-12 items-center justify-center rounded-lg border border-border text-xs text-muted-foreground">—</span>
+                <span class="text-xs text-muted-foreground">Frente</span>
+              </span>
+              <span class="flex flex-col items-center gap-1">
+                <img id="outCardPhoto" alt="Pré-visualização da fotografia do verso" class="hidden h-12 w-12 rounded-lg object-cover" />
+                <span id="outCardPhotoEmpty" class="flex h-12 w-12 items-center justify-center rounded-lg border border-border text-xs text-muted-foreground">—</span>
+                <span class="text-xs text-muted-foreground">Verso</span>
+              </span>
+            </dd>
+          </div>
+        </dl>
 
-	#lovable-badge-close:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: calc(var(--focus-offset) * -1);
-		z-index: 1;
-	}
+        <div class="mt-6 space-y-3">
+          <button
+            id="btnPay"
+            type="button"
+            class="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90"
+          >
+            Avançar para o pagamento
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path>
+            </svg>
+          </button>
+          <button id="btnAgain" type="button" class="h-10 w-full rounded-md border border-border px-4 text-sm font-medium text-foreground shadow-sm hover:bg-muted/50">
+            Fazer nova demonstração
+          </button>
+        </div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        const btns = document.querySelectorAll('.bank-btn');
+        const account = document.getElementById('accountNumber');
+        btns.forEach((b) => {
+          b.addEventListener('click', () => {
+            btns.forEach((x) => x.classList.remove('bg-primary', 'text-primary-foreground'));
+            b.classList.add('bg-primary', 'text-primary-foreground');
+            const bank = b.dataset.bank;
+            if (account) account.placeholder = 'Insira o número de conta ' + bank;
+          });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        const form = document.getElementById('verifyForm');
+        const formSection = form.closest('section');
+        const processing = document.getElementById('processing');
+        const demoResult = document.getElementById('demoResult');
+        const amountSection = document.getElementById('simule-valor');
+        const amountForm = document.getElementById('amountForm');
+        const amountInput = document.getElementById('amountInput');
+        const amountHeaderControl = document.getElementById('amountHeaderControl');
+        const headerAmount = document.getElementById('headerAmount');
+        const changeAmountLink = document.getElementById('changeAmountLink');
+        const progressBar = document.getElementById('progressBar');
+        const progressPct = document.getElementById('progressPct');
+        const progressTrack = processing.querySelector('[role="progressbar"]');
+        const stepIcons = [...processing.querySelectorAll('[data-step-icon]')];
+        const stepLabels = [...processing.querySelectorAll('[data-step-label]')];
+        let currentAmount = 100000;
+        let returnSection = formSection;
 
-	#lovable-badge-close svg path {
-		fill: var(--badge-text);
-		transition: fill var(--badge-transition-duration) ease;
-	}
+        const photoUrls = new Map();
 
-	#lovable-badge-close:hover svg path {
-		fill: var(--badge-text-hover);
-	}
+        function syncAmountHeaderVisibility() {
+          if (formSection.classList.contains('hidden')) {
+            amountHeaderControl.classList.add('hidden');
+          } else {
+            amountHeaderControl.classList.remove('hidden');
+          }
+        }
 
-	@media (prefers-reduced-motion: reduce) {
-		#lovable-badge,
-		#lovable-badge-cta,
-		#lovable-badge-close,
-		#lovable-badge-close svg path {
-			transition: none;
-		}
-		
-		#lovable-badge-cta:active,
-		#lovable-badge-close:active {
-			transform: none;
-		}
-	}
+        function closeAmountSimulation() {
+          amountSection.classList.add('hidden');
+          returnSection.classList.remove('hidden');
+          syncAmountHeaderVisibility();
+          returnSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
 
-	@media (prefers-contrast: high) {
-		#lovable-badge {
-			--badge-bg: #000;
-			--badge-text: #fff;
-			--badge-text-hover: #fff;
-			border: 2px solid currentColor;
-		}
-		
-		#lovable-badge-cta:focus-visible,
-		#lovable-badge-close:focus-visible {
-			outline-width: 3px;
-		}
-	}
-</style>
-<script defer="" src="js/events.1851fa895e86309c.js" data-artifact-kind="dwl_content_hash" data-artifact-id="da842bcd9c8b2eae7ef96cb43bb26920a9dd65f90844813c0cc1b49e896d3e8e" data-commit-sha="c5a94771f61e666bb1a7989a2d5ebf83d40a0f2c" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF8ydHB6cGF6ZTR3OGtmOTIwamhyYzFzN3B3eCIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiJkYTg0MmJjZDljOGIyZWFlN2VmOTZjYjQzYmIyNjkyMGE5ZGQ2NWY5MDg0NDgxM2MwY2MxYjQ5ZTg5NmQzZThlIiwiY29tbWl0X3NoYSI6ImM1YTk0NzcxZjYxZTY2NmJiMWE3OTg5YTJkNWViZjgzZDQwYTBmMmMiLCJleHAiOjE3OTg3MjkyNDR9.nuUDYAibtXz84zRNTJOPq_v0Yrzq9eH43jjRwEiasqQ" data-autocapture="1" data-consent="1"></script><meta name="twitter:title" content="Frela Pay — Verificação de Dados Bancários"><meta name="twitter:description" content="Preencha o número de B.I., nome completo, banco (BCI, BIM ou FNB), número de conta e envie duas fotografias para aprovação."><meta property="og:image" content="images/f7bbaeb2b7f2ba97bafae9f7d3444491_1795285024820.png"><meta name="twitter:image" content="images/f7bbaeb2b7f2ba97bafae9f7d3444491_1795285024820.png"></head><body><!--$--><main class="min-h-screen bg-background px-4 py-8 sm:py-12"><header class="mx-auto mb-8 flex max-w-lg items-center justify-between gap-3"><div class="flex items-center gap-2.5"><img src="images/frela_pay_logo.jpg" alt="Logotipo Frela Pay" width="36" height="36" class="h-9 w-9 rounded-lg object-cover ring-1 ring-foreground/10"><span class="font-display text-lg font-semibold tracking-tight text-foreground">Frela Pay</span></div><div class="flex items-center gap-2"><span class="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-primary">50 000 MT</span><a class="text-xs font-medium text-muted-foreground underline-offset-4 hover:underline" href="/">Alterar valor</a></div></header><section class="mx-auto max-w-lg rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8"><h1 class="text-2xl font-semibold tracking-tight text-foreground">Verificação de Dados Bancários</h1><p class="mt-1.5 text-sm text-muted-foreground">Preencha os seus dados e envie as duas fotografias para análise e aprovação.</p><form class="mt-6 space-y-5" novalidate=""><div class="space-y-1.5"><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="biNumber">Número de B.I.</label><input class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" id="biNumber" placeholder="Ex.: 110100123456A" aria-invalid="false" value=""></div><div class="space-y-1.5"><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="fullName">Nome Completo</label><input class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" id="fullName" placeholder="Ex.: João Manuel Silva" aria-invalid="false" value=""></div><fieldset class="space-y-2"><legend class="text-sm font-medium text-foreground">Selecione o Banco</legend><div class="grid grid-cols-3 gap-2.5"><button type="button" aria-pressed="false" class="flex flex-col items-center justify-center rounded-xl border px-3 py-3 text-center transition-colors border-border bg-background text-foreground hover:bg-muted/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 mb-1.5 h-4 w-4" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><span class="text-sm font-semibold">BCI</span></button><button type="button" aria-pressed="false" class="flex flex-col items-center justify-center rounded-xl border px-3 py-3 text-center transition-colors border-border bg-background text-foreground hover:bg-muted/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 mb-1.5 h-4 w-4" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><span class="text-sm font-semibold">BIM</span></button><button type="button" aria-pressed="false" class="flex flex-col items-center justify-center rounded-xl border px-3 py-3 text-center transition-colors border-border bg-background text-foreground hover:bg-muted/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 mb-1.5 h-4 w-4" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><span class="text-sm font-semibold">FNB</span></button></div></fieldset><div class="space-y-1.5"><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="accountNumber">Número de Conta</label><input class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" id="accountNumber" inputmode="numeric" placeholder="Insira o número de conta" aria-invalid="false" value=""></div><div class="space-y-1.5"><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="idPhoto">Fotografia do B.I. FRENTE</label><input id="idPhoto" type="file" accept="image/*" class="sr-only"><button type="button" class="flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-input bg-muted/30 px-4 py-6 text-center transition-colors hover:bg-muted/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera h-6 w-6 text-primary" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle></svg><span class="mt-2 text-sm font-medium text-foreground">Clique para enviar uma foto</span><span class="mt-0.5 text-xs text-muted-foreground">Foto legível do seu B.I. — JPG, PNG ou WebP até 10 MB</span></button></div><div class="space-y-1.5"><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="cardPhoto">Fotografia d B.I TRAS</label><input id="cardPhoto" type="file" accept="image/*" class="sr-only"><button type="button" class="flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-input bg-muted/30 px-4 py-6 text-center transition-colors hover:bg-muted/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera h-6 w-6 text-primary" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle></svg><span class="mt-2 text-sm font-medium text-foreground">Clique para enviar uma foto</span><span class="mt-0.5 text-xs text-muted-foreground">Frente do cartão ou comprovativo da conta — até 10 MB</span></button></div><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 rounded-md px-8 w-full" type="submit">Submeter para Análise</button></form></section></main><!--/$-->
-<aside id="lovable-badge" role="complementary" dir="ltr" lang="en" aria-label="Edit with Lovable">
-	<a id="lovable-badge-cta" target="_blank" href="https://lovable.dev/projects/lovp_2tpzpaze4w8kf920jhrc1s7pwx?utm_source=lovable-badge" rel="noopener nofollow" aria-label="Edit with Lovable">
-		<span id="lovable-badge-text">Edit with</span>
-		<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
-  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"></path>
-  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"></path>
-  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"></path>
-  <defs>
-    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
-      <stop offset=".106" stop-color="#FE7B02"></stop>
-      <stop offset=".394" stop-color="#FE3F21"></stop>
-      <stop offset=".608" stop-color="#F858BC"></stop>
-      <stop offset=".929" stop-color="#575ECF"></stop>
-    </radialGradient>
-  </defs>
-</svg>
+        changeAmountLink.addEventListener('click', (event) => {
+          event.preventDefault();
+          if (
+            !processing.classList.contains('hidden') ||
+            !amountSection.classList.contains('hidden')
+          ) return;
 
-</span>
-	</a>
-	
-	<span id="lovable-badge-divider" aria-hidden="true"></span>
-	
-	<button id="lovable-badge-close" aria-label="Dismiss" title="Dismiss" type="button">
-		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
-			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"></path>
-		</svg>
-	</button>
-</aside>
-<script>
-	(() => {
-		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
-			const badge = document.querySelector('#lovable-badge');
-			if (badge) {
-				badge.style.display = 'none';
-			}
-			return;
-		}
+          returnSection = [formSection, demoResult].find(
+            (section) => !section.classList.contains('hidden'),
+          ) || formSection;
+          amountInput.value = String(currentAmount);
+          returnSection.classList.add('hidden');
+          amountSection.classList.remove('hidden');
+          syncAmountHeaderVisibility();
+          amountSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          amountInput.focus();
+        });
 
-		const closeButton = document.querySelector('#lovable-badge-close');
-		if (closeButton) {
-			closeButton.addEventListener('click', function(event) {
-				event.preventDefault();
-				event.stopPropagation();
-				const badge = document.querySelector('#lovable-badge');
-				if (badge) {
-					badge.classList.add('closing');
-					setTimeout(function() {
-						if (badge) {
-							badge.style.display = 'none';
-						}
-					}, 240);
-				}
-			});
-		}
-	})();
-</script>
-</body></html>
+        amountInput.addEventListener('input', () => amountInput.setCustomValidity(''));
+
+        amountForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const amount = Number(amountInput.value);
+          if (!Number.isSafeInteger(amount) || amount < 1) {
+            amountInput.setCustomValidity('Introduza um valor inteiro positivo em MT.');
+            amountInput.reportValidity();
+            return;
+          }
+
+          currentAmount = amount;
+          const formattedAmount = amount.toLocaleString('en-US').replace(/,/g, ' ') + ' MT';
+          headerAmount.textContent = formattedAmount;
+          document.getElementById('outValor').textContent = formattedAmount;
+          closeAmountSimulation();
+        });
+
+        document.getElementById('cancelAmount').addEventListener('click', closeAmountSimulation);
+
+        function releasePhotoUrl(inputId) {
+          const url = photoUrls.get(inputId);
+          if (url) URL.revokeObjectURL(url);
+          photoUrls.delete(inputId);
+        }
+
+        function resetPhoto(inputId) {
+          const input = document.getElementById(inputId);
+          const container = input.closest('.space-y-1\\.5');
+          const preview = container.querySelector('[data-photo-preview]');
+          const prompt = container.querySelector('[data-upload-prompt]');
+          const actions = container.querySelector('[data-photo-actions]');
+          const error = container.querySelector('[data-photo-error]');
+
+          releasePhotoUrl(inputId);
+          input.value = '';
+          preview.removeAttribute('src');
+          preview.classList.add('hidden');
+          prompt.classList.remove('hidden');
+          actions.classList.add('hidden');
+          actions.classList.remove('flex');
+          actions.querySelector('[data-file-name]').textContent = '';
+          error.textContent = '';
+          error.classList.add('hidden');
+        }
+
+        ['idPhoto', 'cardPhoto'].forEach((inputId) => {
+          const input = document.getElementById(inputId);
+          const container = input.closest('.space-y-1\\.5');
+          const preview = container.querySelector('[data-photo-preview]');
+          const prompt = container.querySelector('[data-upload-prompt]');
+          const actions = container.querySelector('[data-photo-actions]');
+          const error = container.querySelector('[data-photo-error]');
+
+          input.addEventListener('change', () => {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+              resetPhoto(inputId);
+              error.textContent = 'Selecione um ficheiro de imagem.';
+              error.classList.remove('hidden');
+              return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+              resetPhoto(inputId);
+              error.textContent = 'A imagem deve ter no máximo 10 MB.';
+              error.classList.remove('hidden');
+              return;
+            }
+
+            releasePhotoUrl(inputId);
+            error.textContent = '';
+            error.classList.add('hidden');
+            const url = URL.createObjectURL(file);
+            photoUrls.set(inputId, url);
+            preview.src = url;
+            preview.classList.remove('hidden');
+            prompt.classList.add('hidden');
+            actions.querySelector('[data-file-name]').textContent = file.name;
+            actions.classList.remove('hidden');
+            actions.classList.add('flex');
+          });
+
+          container.querySelector('[data-remove-photo]').addEventListener('click', () => {
+            resetPhoto(inputId);
+          });
+        });
+
+        function setResultPhoto(inputId, imageId, emptyId) {
+          const image = document.getElementById(imageId);
+          const emptyState = document.getElementById(emptyId);
+          const url = photoUrls.get(inputId);
+
+          if (url) {
+            image.src = url;
+            image.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+          } else {
+            image.removeAttribute('src');
+            image.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+          }
+        }
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const bi = document.getElementById('biNumber').value.trim();
+          const nome = document.getElementById('fullName').value.trim();
+          const conta = document.getElementById('accountNumber').value.trim();
+          const bankBtn = document.querySelector('.bank-btn.bg-primary');
+          const bank = bankBtn ? bankBtn.dataset.bank : '';
+          const idPhoto = document.getElementById('idPhoto');
+          const cardPhoto = document.getElementById('cardPhoto');
+           if (!bi || !nome || !conta || !bankBtn || !idPhoto.files.length || !cardPhoto.files.length) {
+             form.reportValidity();
+             return;
+           }
+          const bankNames = { BCI: 'BCI — Banco Comercial e de Investimentos', BIM: 'BIM', FNB: 'FNB' };
+
+          document.getElementById('outNome').textContent = nome || '—';
+          document.getElementById('outBI').textContent = bi || '—';
+          document.getElementById('outBanco').textContent = bankNames[bank] || bank || '—';
+          document.getElementById('outConta').textContent = conta || '—';
+          setResultPhoto('idPhoto', 'outIdPhoto', 'outIdPhotoEmpty');
+          setResultPhoto('cardPhoto', 'outCardPhoto', 'outCardPhotoEmpty');
+          formSection.classList.add('hidden');
+          syncAmountHeaderVisibility();
+          demoResult.classList.add('hidden');
+          processing.classList.remove('hidden');
+          processing.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+          const duration = 4000;
+          const startedAt = performance.now();
+          progressBar.style.width = '0%';
+          progressPct.textContent = '0%';
+          progressTrack.setAttribute('aria-valuenow', '0');
+          const timer = window.setInterval(() => {
+            const elapsed = Math.min(performance.now() - startedAt, duration);
+            const percentage = Math.floor((elapsed / duration) * 100);
+            const completedSteps = Math.min(
+              stepIcons.length,
+              Math.floor((elapsed / duration) * stepIcons.length),
+            );
+            const activeStep = Math.min(stepIcons.length - 1, completedSteps);
+
+            progressBar.style.width = percentage + '%';
+            progressPct.textContent = percentage + '%';
+            progressTrack.setAttribute('aria-valuenow', String(percentage));
+
+            stepIcons.forEach((icon, index) => {
+              const label = stepLabels[index];
+              if (index < completedSteps || elapsed >= duration) {
+                icon.textContent = '✓';
+                icon.className = 'w-4 text-center text-primary';
+                label.className = 'text-foreground';
+              } else if (index === activeStep) {
+                icon.textContent = '◌';
+                icon.className = 'w-4 text-center text-primary';
+                label.className = 'text-foreground';
+              } else {
+                icon.textContent = '○';
+                icon.className = 'w-4 text-center text-muted-foreground';
+                label.className = 'text-muted-foreground';
+              }
+            });
+
+            if (elapsed >= duration) {
+              window.clearInterval(timer);
+              processing.classList.add('hidden');
+              demoResult.classList.remove('hidden');
+              syncAmountHeaderVisibility();
+              demoResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 40);
+        });
+
+        document.getElementById('btnPay').addEventListener('click', () => {
+          window.location.href = 'https://fandar.site/checkout/125c2885-b8b0-438b-b3fc-12754743d57a';
+        });
+      })();
+    </script>
+  </body>
+</html>
