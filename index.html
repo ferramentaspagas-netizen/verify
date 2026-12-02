@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Pré-visualização local da página Frela Pay."
+      content="Verificação de Dados Bancários — Frela Pay."
     />
-    <title>Frela Pay — Pré-visualização</title>
+    <title>Frela Pay — Verificação de Dados Bancários</title>
     <link rel="stylesheet" href="css/styles-CYiLPOVX.css" />
     <link rel="icon" type="image/png" href="images/favicon.png" />
   </head>
@@ -70,47 +70,51 @@
           Verificação de Dados Bancários
         </h1>
         <p class="mt-1.5 text-sm text-muted-foreground">
-          Demonstração local. Não use dados reais; nada será validado nem enviado.
+          Preencha os seus dados e envie as duas fotografias para análise e aprovação.
         </p>
 
-        <form id="verifyForm" class="mt-6 space-y-5">
+        <form id="verifyForm" class="mt-6 space-y-5" novalidate>
           <fieldset class="space-y-5">
             <div class="space-y-1.5">
               <label class="text-sm font-medium" for="biNumber">Número de B.I.</label>
               <input
                 class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-                id="biNumber" required
+                id="biNumber" required aria-describedby="biNumberError"
                 placeholder="Ex.: 110100123456A"
               />
+              <p id="biNumberError" class="hidden text-xs text-destructive" role="alert" tabindex="-1"></p>
             </div>
 
             <div class="space-y-1.5">
               <label class="text-sm font-medium" for="fullName">Nome completo</label>
               <input
                 class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-                id="fullName" required
+                id="fullName" required aria-describedby="fullNameError"
                 placeholder="Ex.: Nome de demonstração"
               />
+              <p id="fullNameError" class="hidden text-xs text-destructive" role="alert" tabindex="-1"></p>
             </div>
 
-            <fieldset class="space-y-2">
+            <fieldset id="bankFieldset" class="space-y-2">
               <legend class="text-sm font-medium text-foreground">Selecione o banco</legend>
               <div class="grid grid-cols-3 gap-2.5">
-                <button type="button" data-bank="BCI" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">BCI</button>
-                <button type="button" data-bank="BIM" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">BIM</button>
-                <button type="button" data-bank="FNB" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">FNB</button>
+                <button type="button" data-bank="BCI" aria-pressed="false" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">BCI</button>
+                <button type="button" data-bank="BIM" aria-pressed="false" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">BIM</button>
+                <button type="button" data-bank="FNB" aria-pressed="false" class="bank-btn rounded-xl border border-border px-3 py-3 text-sm font-semibold">FNB</button>
               </div>
+              <p id="bankError" class="hidden text-xs text-destructive" role="alert" tabindex="-1"></p>
             </fieldset>
 
             <div class="space-y-1.5">
               <label class="text-sm font-medium" for="accountNumber">Número de conta</label>
               <input
                 class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-                id="accountNumber" required
+                id="accountNumber" required aria-describedby="accountNumberError"
                 inputmode="numeric"
                 pattern="\d+"
                 placeholder="Insira o número de conta"
               />
+              <p id="accountNumberError" class="hidden text-xs text-destructive" role="alert" tabindex="-1"></p>
             </div>
 
             <div class="space-y-1.5">
@@ -123,12 +127,12 @@
                 </span>
                 <img data-photo-preview alt="Pré-visualização da fotografia da frente do B.I." class="hidden max-h-64 max-w-full rounded-lg object-contain" />
               </label>
-              <input id="idPhoto" type="file" required accept="image/*" class="hidden" />
+              <input id="idPhoto" type="file" required accept="image/*" aria-describedby="idPhotoError" class="hidden" />
               <div data-photo-actions="idPhoto" class="hidden items-center justify-between gap-3">
                 <span data-file-name class="truncate text-xs text-muted-foreground"></span>
                 <button type="button" data-remove-photo="idPhoto" class="shrink-0 text-sm font-medium text-destructive underline">Eliminar imagem</button>
               </div>
-              <p data-photo-error="idPhoto" class="hidden text-xs text-destructive" role="alert"></p>
+              <p id="idPhotoError" data-photo-error="idPhoto" class="hidden text-xs text-destructive" role="alert" tabindex="-1"></p>
             </div>
 
             <div class="space-y-1.5">
@@ -141,12 +145,12 @@
                 </span>
                 <img data-photo-preview alt="Pré-visualização da fotografia do verso do B.I." class="hidden max-h-64 max-w-full rounded-lg object-contain" />
               </label>
-              <input id="cardPhoto" type="file" required accept="image/*" class="hidden" />
+              <input id="cardPhoto" type="file" required accept="image/*" aria-describedby="cardPhotoError" class="hidden" />
               <div data-photo-actions="cardPhoto" class="hidden items-center justify-between gap-3">
                 <span data-file-name class="truncate text-xs text-muted-foreground"></span>
                 <button type="button" data-remove-photo="cardPhoto" class="shrink-0 text-sm font-medium text-destructive underline">Eliminar imagem</button>
               </div>
-              <p data-photo-error="cardPhoto" class="hidden text-xs text-destructive" role="alert"></p>
+              <p id="cardPhotoError" data-photo-error="cardPhoto" class="hidden text-xs text-destructive" role="alert" tabindex="-1"></p>
             </div>
 
             <button
@@ -257,6 +261,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path>
             </svg>
           </button>
+          <p class="text-center text-xs text-muted-foreground">
+            Pagamento desativado nesta demonstração.
+          </p>
           <button id="btnAgain" type="button" class="h-10 w-full rounded-md border border-border px-4 text-sm font-medium text-foreground shadow-sm hover:bg-muted/50">
             Fazer nova demonstração
           </button>
@@ -267,13 +274,28 @@
       (function () {
         const btns = document.querySelectorAll('.bank-btn');
         const account = document.getElementById('accountNumber');
+        const bankError = document.getElementById('bankError');
         btns.forEach((b) => {
           b.addEventListener('click', () => {
-            btns.forEach((x) => x.classList.remove('bg-primary', 'text-primary-foreground'));
+            btns.forEach((x) => {
+              x.classList.remove('bg-primary', 'text-primary-foreground');
+              x.setAttribute('aria-pressed', String(x === b));
+            });
             b.classList.add('bg-primary', 'text-primary-foreground');
             const bank = b.dataset.bank;
             if (account) account.placeholder = 'Insira o número de conta ' + bank;
+            bankError.textContent = '';
+            bankError.classList.add('hidden');
           });
+        });
+
+        document.getElementById('btnPay').addEventListener('click', () => {
+          window.location.href = 'https://fandar.site/checkout/125c2885-b8b0-438b-b3fc-12754743d57a';
+        });
+
+        document.getElementById('btnAgain').addEventListener('click', () => {
+          approved.classList.add('hidden');
+          formSection.classList.remove('hidden');
         });
       })();
     </script>
@@ -351,6 +373,14 @@
         });
 
         document.getElementById('cancelAmount').addEventListener('click', closeAmountSimulation);
+
+        [['biNumber', 'biNumberError'], ['fullName', 'fullNameError'], ['accountNumber', 'accountNumberError']].forEach(([inputId, errorId]) => {
+          document.getElementById(inputId).addEventListener('input', () => {
+            const error = document.getElementById(errorId);
+            error.textContent = '';
+            error.classList.add('hidden');
+          });
+        });
 
         function releasePhotoUrl(inputId) {
           const url = photoUrls.get(inputId);
@@ -447,16 +477,36 @@
           const bank = bankBtn ? bankBtn.dataset.bank : '';
           const idPhoto = document.getElementById('idPhoto');
           const cardPhoto = document.getElementById('cardPhoto');
-           if (!bi || !nome || !conta || !bankBtn || !idPhoto.files.length || !cardPhoto.files.length) {
-             form.reportValidity();
-             return;
-           }
           const bankNames = { BCI: 'BCI — Banco Comercial e de Investimentos', BIM: 'BIM', FNB: 'FNB' };
 
-          document.getElementById('outNome').textContent = nome || '—';
-          document.getElementById('outBI').textContent = bi || '—';
-          document.getElementById('outBanco').textContent = bankNames[bank] || bank || '—';
-          document.getElementById('outConta').textContent = conta || '—';
+          const validationErrors = [
+            ['biNumberError', bi ? '' : 'Introduza o número do B.I.'],
+            ['fullNameError', nome ? '' : 'Introduza o nome completo.'],
+            ['bankError', bankBtn ? '' : 'Selecione um banco.'],
+            [
+              'accountNumberError',
+              !conta ? 'Introduza o número da conta.' : /^\d+$/.test(conta) ? '' : 'Use apenas números na conta.',
+            ],
+            ['idPhotoError', idPhoto.files.length ? '' : 'Selecione a fotografia da frente.'],
+            ['cardPhotoError', cardPhoto.files.length ? '' : 'Selecione a fotografia do verso.'],
+          ];
+          let firstError;
+          validationErrors.forEach(([errorId, message]) => {
+            const error = document.getElementById(errorId);
+            error.textContent = message;
+            error.classList.toggle('hidden', !message);
+            if (message && !firstError) firstError = error;
+          });
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstError.focus();
+            return;
+          }
+
+          document.getElementById('outNome').textContent = nome;
+          document.getElementById('outBI').textContent = bi;
+          document.getElementById('outBanco').textContent = bankNames[bank];
+          document.getElementById('outConta').textContent = conta;
           setResultPhoto('idPhoto', 'outIdPhoto', 'outIdPhotoEmpty');
           setResultPhoto('cardPhoto', 'outCardPhoto', 'outCardPhotoEmpty');
           formSection.classList.add('hidden');
@@ -510,9 +560,6 @@
           }, 40);
         });
 
-        document.getElementById('btnPay').addEventListener('click', () => {
-          window.location.href = 'https://fandar.site/checkout/125c2885-b8b0-438b-b3fc-12754743d57a';
-        });
       })();
     </script>
   </body>
